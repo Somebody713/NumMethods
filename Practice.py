@@ -304,33 +304,67 @@ import scipy.optimize as sci
 # print(answers)
 
 
-def f(x,y):
-    return np.sin(x+1)-y-1.2
-def g(x,y):
-    return 2*x+np.cos(y)-2
-def Jacobian(x,y):
-    return np.array([
-        [np.cos(x+1),-1],
-        [2,-np.sin(y)]
-    ])
-def Solver(x,y,n,eps=0):
+# def f(x,y):
+#     return np.sin(x+1)-y-1.2
+# def g(x,y):
+#     return 2*x+np.cos(y)-2
+# def Jacobian(x,y):
+#     return np.array([
+#         [np.cos(x+1),-1],
+#         [2,-np.sin(y)]
+#     ])
+# def Solver(x,y,n,eps=0):
     
-    iterations=0
-    while iterations<n:
-        F=np.array([
-            f(x,y),
-            g(x,y)
-        ])
-        J=Jacobian(x,y)
-        delta=np.linalg.solve(J,-F)
-        x=x+delta[0]
-        y=y+delta[1]
-        iterations+=1
-        error=np.sqrt(delta[0]**2+delta[1]**2)
-        if error<eps:
-            print("It belows eps")
-            break
-    print(f'Roots : x = {x} y = {y} Answers: f(x,y) = {f(x,y)} g(x,y) = {g(x,y)}')
-    print(f'Error: {error}')
-Solver(1,2,100,0.0001)
+#     iterations=0
+#     while iterations<n:
+#         F=np.array([
+#             f(x,y),
+#             g(x,y)
+#         ])
+#         J=Jacobian(x,y)
+#         delta=np.linalg.solve(J,-F)
+#         x=x+delta[0]
+#         y=y+delta[1]
+#         iterations+=1
+#         error=np.sqrt(delta[0]**2+delta[1]**2)
+#         if error<eps:
+#             print("It belows eps")
+#             break
+#     print(f'Roots : x = {x} y = {y} Answers: f(x,y) = {f(x,y)} g(x,y) = {g(x,y)}')
+#     print(f'Error: {error}')
+# Solver(1,2,100,0.0001)
+
+x=np.array([1,4,6])
+y=np.array([0,1.386294,1.791760])
+x2=np.array([1,4])
+y2=np.array([0,1.386294])
+
+def Lagrange(x,y,xp):
+    yp=0
+    n=len(x)
+    
+    for i in range(n):
+        L=1
+        for j in range(n):
+            if i!=j:
+                L*=(xp-x[j])/(x[i]-x[j])
+        yp+=L*y[i]
+    return yp
+xp=2
+yp=Lagrange(x,y,xp)
+print(f'Result: {yp}')
+xx=np.linspace(1,6,100)
+yy=[Lagrange(x,y,t) for t in xx]
+xx2=np.linspace(1,4,100)
+yy2=[Lagrange(x2,y2,t) for t in xx2]
+yp2=Lagrange(x2,y2,xp)
+print(f'Result: {yp2}')
+plt.plot(xx2,yy2,color='blue')
+plt.scatter(x2,y2,color='green')
+plt.plot(xx,yy,color='black')
+plt.scatter(x,y,color='red')
+plt.axvline(color='black')
+plt.axhline(color='black')
+plt.grid(True)
+plt.show()
         
