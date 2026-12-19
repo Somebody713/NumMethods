@@ -334,10 +334,42 @@ import scipy.optimize as sci
 #     print(f'Error: {error}')
 # Solver(1,2,100,0.0001)
 
-x=np.array([1,4,6])
-y=np.array([0,1.386294,1.791760])
-x2=np.array([1,4])
-y2=np.array([0,1.386294])
+# x=np.array([1,4,6])
+# y=np.array([0,1.386294,1.791760])
+# x2=np.array([1,4])
+# y2=np.array([0,1.386294])
+
+# def Lagrange(x,y,xp):
+#     yp=0
+#     n=len(x)
+    
+#     for i in range(n):
+#         L=1
+#         for j in range(n):
+#             if i!=j:
+#                 L*=(xp-x[j])/(x[i]-x[j])
+#         yp+=L*y[i]
+#     return yp
+# xp=2
+# yp=Lagrange(x,y,xp)
+# print(f'Result: {yp}')
+# xx=np.linspace(1,6,100)
+# yy=[Lagrange(x,y,t) for t in xx]
+# xx2=np.linspace(1,4,100)
+# yy2=[Lagrange(x2,y2,t) for t in xx2]
+# yp2=Lagrange(x2,y2,xp)
+# print(f'Result: {yp2}')
+# plt.plot(xx2,yy2,color='blue')
+# plt.scatter(x2,y2,color='green')
+# plt.plot(xx,yy,color='black')
+# plt.scatter(x,y,color='red')
+# plt.axvline(color='black')
+# plt.axhline(color='black')
+# plt.grid(True)
+# plt.show()
+
+x=np.array([1,3,5,7,13])
+y=np.array([800,2310,3090,3940,4755])
 
 def Lagrange(x,y,xp):
     yp=0
@@ -350,19 +382,16 @@ def Lagrange(x,y,xp):
                 L*=(xp-x[j])/(x[i]-x[j])
         yp+=L*y[i]
     return yp
-xp=2
+
+xp=10
+xx=np.linspace(1,13,100)
+yy=[Lagrange(x,y,t) for t in xx]
 yp=Lagrange(x,y,xp)
 print(f'Result: {yp}')
-xx=np.linspace(1,6,100)
-yy=[Lagrange(x,y,t) for t in xx]
-xx2=np.linspace(1,4,100)
-yy2=[Lagrange(x2,y2,t) for t in xx2]
-yp2=Lagrange(x2,y2,xp)
-print(f'Result: {yp2}')
-plt.plot(xx2,yy2,color='blue')
-plt.scatter(x2,y2,color='green')
-plt.plot(xx,yy,color='black')
+
 plt.scatter(x,y,color='red')
+plt.scatter(xp,yp,color='green')
+plt.plot(xx,yy,color='blue')
 plt.axvline(color='black')
 plt.axhline(color='black')
 plt.grid(True)
