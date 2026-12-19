@@ -397,13 +397,39 @@ import scipy.optimize as sci
 # plt.grid(True)
 # plt.show()
 
-x=np.array([1,2,3,4,5,6,7])
-y=np.array([1,0.5,0.3333,0.25,0.2,0.1667,0.1429])
+# x=np.array([1,2,3,4,5,6,7])
+# y=np.array([1,0.5,0.3333,0.25,0.2,0.1667,0.1429])
+
+# def Inverse_Lagrange(x,y,yp):
+#     xp=0
+#     n=len(x)
+    
+#     for i in range(n):
+#         L=1
+#         for j in range(n):
+#             if i!=j:
+#                 L*=(yp-y[j])/(y[i]-y[j])
+#         xp+=L*x[i]
+#     return xp
+# yp=0.3
+# xp=Inverse_Lagrange(x,y,yp)
+# yy=np.linspace(min(y),max(y),100)
+# xx=[Inverse_Lagrange(x,y,t) for t in yy]
+# plt.scatter(yp,xp,color='green')
+# plt.scatter(y,x,color='red')
+# plt.plot(yy,xx,color='blue')
+# plt.axvline(color='black')
+# plt.axhline(color='black')
+# plt.grid(True)
+# plt.show()
+# print(f'Result: {xp}')
+
+x=np.array([0,1,2,3,4,5])
+y=np.array([0,0.5,0.8,0.9,0.941176,0.961538])
 
 def Inverse_Lagrange(x,y,yp):
     xp=0
-    n=len(x)
-    
+    n=len(y)
     for i in range(n):
         L=1
         for j in range(n):
@@ -411,16 +437,18 @@ def Inverse_Lagrange(x,y,yp):
                 L*=(yp-y[j])/(y[i]-y[j])
         xp+=L*x[i]
     return xp
-yp=0.3
+yp=0.85
 xp=Inverse_Lagrange(x,y,yp)
+print(f'Result: {xp}')
 yy=np.linspace(min(y),max(y),100)
 xx=[Inverse_Lagrange(x,y,t) for t in yy]
-plt.scatter(yp,xp,color='green')
-plt.scatter(y,x,color='red')
 plt.plot(yy,xx,color='blue')
+plt.scatter(y,x,color='red')
+plt.scatter(yp,xp,color='green')
 plt.axvline(color='black')
 plt.axhline(color='black')
 plt.grid(True)
 plt.show()
-print(f'Result: {xp}')
+
+    
         
