@@ -424,31 +424,61 @@ import scipy.optimize as sci
 # plt.show()
 # print(f'Result: {xp}')
 
-x=np.array([0,1,2,3,4,5])
-y=np.array([0,0.5,0.8,0.9,0.941176,0.961538])
+# x=np.array([0,1,2,3,4,5])
+# y=np.array([0,0.5,0.8,0.9,0.941176,0.961538])
 
-def Inverse_Lagrange(x,y,yp):
-    xp=0
-    n=len(y)
+# def Inverse_Lagrange(x,y,yp):
+#     xp=0
+#     n=len(y)
+#     for i in range(n):
+#         L=1
+#         for j in range(n):
+#             if i!=j:
+#                 L*=(yp-y[j])/(y[i]-y[j])
+#         xp+=L*x[i]
+#     return xp
+# yp=0.85
+# xp=Inverse_Lagrange(x,y,yp)
+# print(f'Result: {xp}')
+# yy=np.linspace(min(y),max(y),100)
+# xx=[Inverse_Lagrange(x,y,t) for t in yy]
+# plt.plot(yy,xx,color='blue')
+# plt.scatter(y,x,color='red')
+# plt.scatter(yp,xp,color='green')
+# plt.axvline(color='black')
+# plt.axhline(color='black')
+# plt.grid(True)
+# plt.show()
+
+def f(x):
+    return -0.1*x**4-0.15*x**3-0.5*x**2-0.25*x+1.2
+def Central(x,h):
+    return (f(x+h)-f(x-h))/(2*h)
+def Richardson(f,x,h,n,true_value=None):
+    D=np.zeros((n,n))
     for i in range(n):
-        L=1
-        for j in range(n):
-            if i!=j:
-                L*=(yp-y[j])/(y[i]-y[j])
-        xp+=L*x[i]
-    return xp
-yp=0.85
-xp=Inverse_Lagrange(x,y,yp)
-print(f'Result: {xp}')
-yy=np.linspace(min(y),max(y),100)
-xx=[Inverse_Lagrange(x,y,t) for t in yy]
-plt.plot(yy,xx,color='blue')
-plt.scatter(y,x,color='red')
-plt.scatter(yp,xp,color='green')
-plt.axvline(color='black')
-plt.axhline(color='black')
-plt.grid(True)
-plt.show()
+        step=h/2**i
+        D[i,0]=(f(x+step)-f(x-step))/(2*step)
+    for j in range(1,n):
+        for i in range(j,n):
+            D[i,j]=D[i,j-1]+(D[i,j-1]-D[i-1,j-1])/(4**j-1)
+            Ea=abs(D[i,j-1]-D[i-1,j-1])*100
+            print(f'Ea: {Ea}%')
+    print(D)
+    best=D[n-1,n-1]
+    if true_value is not None:
+        print(f'Es: {abs(best-true_value)}')
+    return best
+    
+x=0.5
+h1=0.5
+h2=0.25
+true_value=-0.9125
+r1=Central(x,h1)
+r2=Central(x,h2)
+print(f'R1: {r1} | R2: {r2}')
+best=Richardson(f,x,h2,3,true_value)
+print(f'Best: {best}')
 
     
         
