@@ -450,35 +450,80 @@ import scipy.optimize as sci
 # plt.grid(True)
 # plt.show()
 
+# def f(x):
+#     return -0.1*x**4-0.15*x**3-0.5*x**2-0.25*x+1.2
+# def Central(x,h):
+#     return (f(x+h)-f(x-h))/(2*h)
+# def Richardson(f,x,h,n,true_value=None):
+#     D=np.zeros((n,n))
+#     for i in range(n):
+#         step=h/2**i
+#         D[i,0]=(f(x+step)-f(x-step))/(2*step)
+#     for j in range(1,n):
+#         for i in range(j,n):
+#             D[i,j]=D[i,j-1]+(D[i,j-1]-D[i-1,j-1])/(4**j-1)
+#             Ea=abs(D[i,j-1]-D[i-1,j-1])*100
+#             print(f'Ea: {Ea}%')
+#     best=D[n-1,n-1]
+#     if true_value is not None:
+#         print(f'Es: {abs(best-true_value)}')
+#     return best
+    
+# x=0.5
+# h1=0.5
+# h2=0.25
+# true_value=-0.9125
+# r1=Central(x,h1)
+# r2=Central(x,h2)
+# print(f'R1: {r1} | R2: {r2}')
+# best=Richardson(f,x,h2,3,true_value)
+# print(f'Best: {best}')
+
+# def f(x):
+#     return np.sin(x)
+# def Forward(x,h):
+#     return (f(x+h)-f(x))/h
+# def Backward(x,h):
+#     return (f(x)-f(x-h))/h
+# def Central(x,h):
+#     return (f(x+h)-f(x-h))/(2*h)
+# def Relative_Error(r,true):
+#     return abs((true-r)/true)*100
+# h=math.pi/12
+# x=math.pi/4
+# true_value=np.cos(x)
+# Rf=Forward(x,h)
+# Rb=Backward(x,h)
+# Rc=Central(x,h)
+# Ef=Relative_Error(Rf,true_value)
+# Eb=Relative_Error(Rb,true_value)
+# Ec=Relative_Error(Rc,true_value)
+# print(f'Rf: {Rf} | Rb: {Rb} | Rc: {Rc}')
+# print(f'Ef: {Ef} | Eb: {Eb} | Ec: {Ec}')
+
 def f(x):
-    return -0.1*x**4-0.15*x**3-0.5*x**2-0.25*x+1.2
+    return np.log(x)
+def Forward(x,h):
+    return (f(x+h)-f(x))/h
+def Backward(x,h):
+    return (f(x)-f(x-h))/h
 def Central(x,h):
     return (f(x+h)-f(x-h))/(2*h)
-def Richardson(f,x,h,n,true_value=None):
-    D=np.zeros((n,n))
-    for i in range(n):
-        step=h/2**i
-        D[i,0]=(f(x+step)-f(x-step))/(2*step)
-    for j in range(1,n):
-        for i in range(j,n):
-            D[i,j]=D[i,j-1]+(D[i,j-1]-D[i-1,j-1])/(4**j-1)
-            Ea=abs(D[i,j-1]-D[i-1,j-1])*100
-            print(f'Ea: {Ea}%')
-    print(D)
-    best=D[n-1,n-1]
-    if true_value is not None:
-        print(f'Es: {abs(best-true_value)}')
-    return best
-    
-x=0.5
-h1=0.5
-h2=0.25
-true_value=-0.9125
-r1=Central(x,h1)
-r2=Central(x,h2)
-print(f'R1: {r1} | R2: {r2}')
-best=Richardson(f,x,h2,3,true_value)
-print(f'Best: {best}')
+def Relative_Error(r,true):
+    return abs((true-r)/true)*100
+x=25
+h=2
+true_value = 1 / x
+Rf=Forward(x,h)
+Rb=Backward(x,h)
+Rc=Central(x,h)
+Ef=Relative_Error(Rf,true_value)
+Eb=Relative_Error(Rb,true_value)
+Ec=Relative_Error(Rc,true_value)
+print(f'Rf: {Rf} | Rb: {Rb} | Rc: {Rc}')
+print(f'Ef: {Ef} | Eb: {Eb} | Ec: {Ec}')
+
+
 
     
         
