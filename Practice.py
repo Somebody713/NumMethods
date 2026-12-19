@@ -563,49 +563,79 @@ import scipy.optimize as sci
 # best=Richarson(f,x,h,3,true_value)
 # print(f'Best: {best}')
 
-def f(x):
-    return np.exp(-x)*np.sin(x)
-def Forward(x,h):
-    return (f(x+h)-f(x))/h
-def Backward(x,h):
-    return (f(x)-f(x-h))/h
-def Central(x,h):
-    return (f(x+h)-f(x-h))/(2*h)
-def Relative_Error(value,true_value):
-    Es=abs((true_value-value)/true_value)*100
-    print(f'Es: {Es}')
-def Richardson(f,x,h,n,true_value=None):
-    D=np.zeros((n,n))
-    for i in range(n):
-        step=h/2**i
-        D[i,0]=Central(x,step)
-    for j in range(1,n):
-        for i in range(j,n):
-            D[i,j]=D[i,j-1]+(D[i,j-1]-D[i-1,j-1])/(4**j-1)
-            Ea=abs((D[i,j-1]-D[i-1,j-1])/(4**j-1))
-            print(f'Approximate error: {Ea}')
-    best=D[n-1,n-1]
-    if true_value is not None:
-        Es=abs((true_value-best)/true_value)*100
-        print(f'Absolute error relative: {Es}')
-    return best
-h=0.2
-x=0.5
-n=3
-true_value=np.exp(-x)*(np.cos(x)-np.sin(x))
-best=Richardson(f,x,h,n,true_value)
-Rf=Forward(x,h)
-Rb=Backward(x,h)
-Rc=Central(x,h)
+# def f(x):
+#     return np.exp(-x)*np.sin(x)
+# def Forward(x,h):
+#     return (f(x+h)-f(x))/h
+# def Backward(x,h):
+#     return (f(x)-f(x-h))/h
+# def Central(x,h):
+#     return (f(x+h)-f(x-h))/(2*h)
+# def Relative_Error(value,true_value):
+#     Es=abs((true_value-value)/true_value)*100
+#     print(f'Es: {Es}')
+# def Richardson(f,x,h,n,true_value=None):
+#     D=np.zeros((n,n))
+#     for i in range(n):
+#         step=h/2**i
+#         D[i,0]=Central(x,step)
+#     for j in range(1,n):
+#         for i in range(j,n):
+#             D[i,j]=D[i,j-1]+(D[i,j-1]-D[i-1,j-1])/(4**j-1)
+#             Ea=abs((D[i,j-1]-D[i-1,j-1])/(4**j-1))
+#             print(f'Approximate error: {Ea}')
+#     best=D[n-1,n-1]
+#     if true_value is not None:
+#         Es=abs((true_value-best)/true_value)*100
+#         print(f'Absolute error relative: {Es}')
+#     return best
+# h=0.2
+# x=0.5
+# n=3
+# true_value=np.exp(-x)*(np.cos(x)-np.sin(x))
+# best=Richardson(f,x,h,n,true_value)
+# Rf=Forward(x,h)
+# Rb=Backward(x,h)
+# Rc=Central(x,h)
 
-print(f'Best: {best}')
-print(f'Rf: {Rf} | Rb: {Rb} | Rc: {Rc}')
-Relative_Error(Rf,true_value)
-Relative_Error(Rb,true_value)
-Relative_Error(Rc,true_value)
+# print(f'Best: {best}')
+# print(f'Rf: {Rf} | Rb: {Rb} | Rc: {Rc}')
+# Relative_Error(Rf,true_value)
+# Relative_Error(Rb,true_value)
+# Relative_Error(Rc,true_value)
 
-print(f'True value: {true_value}')
+# print(f'True value: {true_value}')
 
+# def f(x):
+#     return np.exp(-x**2)
+# def Trapezoid(f,a,b,n):
+#     h=(b-a)/n
+    
+#     result=(f(a)+f(b))/2
+    
+#     for i in range(1,n):
+#         result+=f(a+i*h)
+#     return result*h
+# def Romberg(f,a,b,n,true_value=None):
+#     R=np.zeros((n,n))
+#     for i in range(n):
+#         intervals=2**i
+#         R[i,0]=Trapezoid(f,a,b,intervals)
+#     for j in range(1,n):
+#         for i in range(j,n):
+#             R[i,j]=R[i,j-1]+(R[i,j-1]-R[i-1,j-1])/(4**j-1)
+#             Ea=abs(R[i,j]-R[i,j-1])*100
+#             print(f'Approximate error: {Ea}')
+#     print(R)
+#     return R[n-1,n-1]
+# a=0
+# b=1
+# true_value=0.746824133
+# Best=Romberg(f,a,b,3,true_value)
+# Es=abs((true_value-Best)/true_value)*100
+# print(f'Answer: {Best}')
+# print(f'Relative absolute error: {Es}')
+        
     
 
     
