@@ -635,8 +635,138 @@ import scipy.optimize as sci
 # Es=abs((true_value-Best)/true_value)*100
 # print(f'Answer: {Best}')
 # print(f'Relative absolute error: {Es}')
-        
+
+#===================================================     
+  
+# def Lagrange(x,y,xp):
+#     yp=0
+#     n=len(x)
     
+#     for i in range(n):
+#         L=1
+#         for j in range(n):
+#             if i!=j:
+#                 L*=(xp-x[j])/(x[i]-x[j])
+#         yp+=L*y[i]
+#     return yp
+# x=np.array([1,2,4,5])
+# y=np.array([2,5,17,26])
+# xp=3
+# yp=Lagrange(x,y,xp)
+# xx=np.linspace(min(x),max(x),100)
+# yy=[Lagrange(x,y,t) for t in xx]
+# print(yp)
+# plt.plot(xx,yy,color='blue')
+# plt.axvline(color='black')
+# plt.axhline(color='black')
+# plt.scatter(x,y,color='green')
+# plt.scatter(xp,yp,color='red')
+# plt.grid(True)
+# plt.show()
+
+# def f(x):
+#     return np.exp(-x)*np.sin(x)
+# def Forward(x,h):
+#     return (f(x+h)-f(x))/h
+# def Backward(x,h):
+#     return (f(x)-f(x-h))/h
+# def Central(x,h):
+#     return (f(x+h)-f(x-h))/(2*h)
+# def Richradson(f,x,h,n,true_value=None):
+#     D=np.zeros((n,n))
+#     for i in range(n):
+#         step=h/2**i
+#         D[i,0]=Central(x,step)
+#     for j in range(1,n):
+#         for i in range(j,n):
+#             D[i,j]=D[i,j-1]+(D[i,j-1]-D[i-1,j-1])/(4**j-1)
+#             Ea=abs((D[i,j-1]-D[i-1,j-1])/(4**j-1))
+#             print(f'Estimate error: {Ea}')
+#     print(D)
+#     best=D[n-1,n-1]
+#     if true_value is not None:
+#         Es=abs((true_value-best)/true_value)*100
+#         print(f'Relative absolute error: {Es}%')
+#     return best
+# x=0.5
+# h=0.1
+# true_value=np.exp(-x)*(np.cos(x)-np.sin(x))
+# Rf=Forward(x,h)
+# Rb=Backward(x,h)
+# Rc=Central(x,h)
+# Best=Richradson(f,x,h,3,true_value)
+# print(Rf,Rb,Rc,Best)
+
+# def f(x):
+#     return np.exp(-x**2)
+# def Trapezoid(f,a,b,n):
+#     h=(b-a)/n
+#     result=(f(a)+f(b))/2
+    
+#     for i in range(1,n):
+#         result+=f(a+i*h)
+#     return h*result
+# def Recursive_Trapezoid(f,a,b,n):
+#     if n==1:
+#         return (f(a)+f(b))*(b-a)/2
+#     previous=Recursive_Trapezoid(f,a,b,n//2)
+#     h=(b-a)/n
+#     sum_new=0
+#     for k in range(1,n//2+1):
+#         x=a+(2*k-1)*h
+#         sum_new+=f(x)
+#     return previous/2+sum_new*h
+# def Romberg(f,a,b,n):
+#     R=np.zeros((n,n))
+#     for i in range(n):
+#         intervals=2**i
+#         R[i,0]=Recursive_Trapezoid(f,a,b,intervals)
+#     for j in range(1,n):
+#         for i in range(j,n):
+#             R[i,j]=R[i,j-1]+(R[i,j-1]-R[i-1,j-1])/(4**j-1)
+#             Ea=abs((R[i,j-1]-R[i-1,j-1])/(4**j-1))
+#             print(f'Approximate error: {Ea}')
+#     print(R)
+#     return R[n-1,n-1]
+# a=0
+# b=1
+# n=4
+# R1=Trapezoid(f,a,b,n)
+# R2=Recursive_Trapezoid(f,a,b,n)
+# R3=Romberg(f,a,b,n)
+# print(R1,R2,R3)
+
+def f(x,a,b,c):
+    return a+b*x+c*x**2
+def Find_Parametrs(x,y):
+    A=np.array([
+        [len(x),np.sum(x),np.sum(x**2)],
+        [np.sum(x),np.sum(x**2),np.sum(x**3)],
+        [np.sum(x**2),np.sum(x**3),np.sum(x**4)]
+    ])
+    B=np.array([np.sum(y),np.sum(y*x),np.sum(y*x**2)])
+    params=np.linalg.solve(A,B)
+    return params
+def Errors(f,x,y,params):
+    return np.sum((y-f(x,*params))**2)
+x = np.array([0, 1, 2, 3, 4])
+y = np.array([1.2, 2.8, 5.1, 8.9, 13.2])
+dot=1.2
+params=Find_Parametrs(x,y)
+print(params)
+real_params=sci.curve_fit(f,x,y)[0]
+print(real_params)
+print(f'Error: {Errors(f,x,y,params)}')
+print(f'Answer: {f(dot,*params)}')
+xx=np.linspace(min(x),max(x),100)
+yy=[f(t,*params) for t in xx]
+plt.plot(xx,yy,color='blue')
+plt.scatter(x,y,color='red')
+plt.scatter(dot,f(dot,*params),color='green')
+plt.axvline(color='black')
+plt.axhline(color='black')
+plt.grid(True)
+plt.show()
 
     
         
