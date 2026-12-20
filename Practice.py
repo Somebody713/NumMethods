@@ -736,37 +736,90 @@ import scipy.optimize as sci
 # R3=Romberg(f,a,b,n)
 # print(R1,R2,R3)
 
-def f(x,a,b,c):
-    return a+b*x+c*x**2
-def Find_Parametrs(x,y):
-    A=np.array([
-        [len(x),np.sum(x),np.sum(x**2)],
-        [np.sum(x),np.sum(x**2),np.sum(x**3)],
-        [np.sum(x**2),np.sum(x**3),np.sum(x**4)]
-    ])
-    B=np.array([np.sum(y),np.sum(y*x),np.sum(y*x**2)])
-    params=np.linalg.solve(A,B)
-    return params
-def Errors(f,x,y,params):
-    return np.sum((y-f(x,*params))**2)
-x = np.array([0, 1, 2, 3, 4])
-y = np.array([1.2, 2.8, 5.1, 8.9, 13.2])
-dot=1.2
-params=Find_Parametrs(x,y)
-print(params)
-real_params=sci.curve_fit(f,x,y)[0]
-print(real_params)
-print(f'Error: {Errors(f,x,y,params)}')
-print(f'Answer: {f(dot,*params)}')
-xx=np.linspace(min(x),max(x),100)
-yy=[f(t,*params) for t in xx]
-plt.plot(xx,yy,color='blue')
-plt.scatter(x,y,color='red')
-plt.scatter(dot,f(dot,*params),color='green')
-plt.axvline(color='black')
-plt.axhline(color='black')
-plt.grid(True)
-plt.show()
+# def f(x,a,b,c):
+#     return a+b*x+c*x**2
+# def Find_Parametrs(x,y):
+#     A=np.array([
+#         [len(x),np.sum(x),np.sum(x**2)],
+#         [np.sum(x),np.sum(x**2),np.sum(x**3)],
+#         [np.sum(x**2),np.sum(x**3),np.sum(x**4)]
+#     ])
+#     B=np.array([np.sum(y),np.sum(y*x),np.sum(y*x**2)])
+#     params=np.linalg.solve(A,B)
+#     return params
+# def Errors(f,x,y,params):
+#     return np.sum((y-f(x,*params))**2)
+# x = np.array([0, 1, 2, 3, 4])
+# y = np.array([1.2, 2.8, 5.1, 8.9, 13.2])
+# dot=1.2
+# params=Find_Parametrs(x,y)
+# print(params)
+# real_params=sci.curve_fit(f,x,y)[0]
+# print(real_params)
+# print(f'Error: {Errors(f,x,y,params)}')
+# print(f'Answer: {f(dot,*params)}')
+# xx=np.linspace(min(x),max(x),100)
+# yy=[f(t,*params) for t in xx]
+# plt.plot(xx,yy,color='blue')
+# plt.scatter(x,y,color='red')
+# plt.scatter(dot,f(dot,*params),color='green')
+# plt.axvline(color='black')
+# plt.axhline(color='black')
+# plt.grid(True)
+# plt.show()
+
+# def f(x):
+#     return np.arcsin((x/(1+x))**0.5)
+
+# def Recursive_Trapezoid(f,a,b,n):
+#     if n==1:
+#         return (f(a)+f(b))*(b-a)/2
+#     previous=Recursive_Trapezoid(f,a,b,n//2)
+#     h=(b-a)/n
+#     sum_new=0
+#     for k in range(1,n//2+1):
+#         x=a+(2*k-1)*h
+#         sum_new+=f(x)
+#     return previous/2+sum_new*h
+# def Romberg(f,a,b,n):
+#     R=np.zeros((n,n))
+#     for i in range(n):
+#         intervals=2**i
+#         R[i,0]=Recursive_Trapezoid(f,a,b,intervals)
+#     for j in range(1,n):
+#         for i in range(j,n):
+#             R[i,j]=R[i,j-1]+(R[i,j-1]-R[i-1,j-1])/(4**j-1)
+#     print(R)
+#     return R[n-1,n-1]
+# a=0
+# b=3
+# T=Romberg(f,a,b,15)
+# print(T)
+
+def f(x):
+    return (np.sin(0.1*x+0.5))/(1.7+np.cos(x**3+3))
+def Recursive_Trapezoid(f,a,b,n):
+    if n==1:
+        return (f(a)+f(b))*(b-a)/2
+    previous=Recursive_Trapezoid(f,a,b,n//2)
+    h=(b-a)/n
+    sum_new=0
+    for k in range(1,n//2+1):
+        x=a+(2*k-1)*h
+        sum_new+=f(x)
+    return previous/2+sum_new*h
+def Romberg(f,a,b,n):
+    R=np.zeros((n,n))
+    for i in range(n):
+        intervals=2**i
+        R[i,0]=Recursive_Trapezoid(f,a,b,intervals)
+    for j in range(1,n):
+        for i in range(j,n):
+            R[i,j]=R[i,j-1]+(R[i,j-1]-R[i-1,j-1])/(4**j-1)
+    print(R)
+    return R[n-1,n-1]
+T=Romberg(f,0,1.2,4)
+print(T)
 
     
         
